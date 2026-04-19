@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIO K.K. - Beyond Expectations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --primary-light: #f8f8f8;
+            --accent: #2d5a8f;
+            --accent-light: #4a7bb8;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --spacing-xl: 120px;
+            --spacing-lg: 80px;
+            --spacing-md: 60px;
+            --spacing-sm: 40px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .lang-btn:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.4) 0%, rgba(45, 90, 143, 0.3) 100%),
+                        url('nio_background.jpg') center/cover no-repeat;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(45, 90, 143, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            display: block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: var(--spacing-xl) 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-dark);
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .section-content {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: var(--spacing-md);
+        }
+
+        .service-card {
+            padding: 40px 30px;
+            background: white;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            background: rgba(135, 206, 235, 0.5);
+        }
+
+        .service-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .service-list {
+            list-style: none;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 2;
+        }
+
+        .service-list li::before {
+            content: '·';
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 15px;
+        }
+
+        .service-description {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        /* Company Profile */
+        .profile-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: var(--spacing-md);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            align-items: start;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-value {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Approach Section */
+        .approach-section {
+            background: var(--primary-light);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            margin-top: var(--spacing-md);
+        }
+
+        .contact-details {
+            display: inline-block;
+            text-align: left;
+            margin-top: 40px;
+            padding: 40px;
+            background: white;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-details p {
+            margin: 10px 0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .contact-details strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: var(--spacing-sm) auto;
+            border: none;
+        }
+
+        /* Language-specific font styling */
+        [lang="ja"] {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        [lang="zh"] {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 20px;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: var(--spacing-md) 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .profile-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .header-container {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .contact-details {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Animation delays for staggered effect */
+        .service-card:nth-child(1) { animation: fadeInUp 0.6s ease-out 0.1s backwards; }
+        .service-card:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.2s backwards; }
+        .service-card:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.3s backwards; }
+        .service-card:nth-child(4) { animation: fadeInUp 0.6s ease-out 0.4s backwards; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">NIO</a>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ja">JA</button>
+                <button class="lang-btn" data-lang="zh">CN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="nio_logo2.png" alt="NIO K.K. Logo" class="hero-logo">
+            <h1 class="hero-title" data-i18n="hero.title">BEYOND EXPECTATIONS</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">超越所想</p>
+            <hr class="divider">
+            <p class="hero-description" data-i18n="hero.description">
+                We support international individuals and businesses in navigating and operating in Japan with clarity and confidence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="section">
+        <h2 class="section-title" data-i18n="about.title">Who We Are</h2>
+        <hr class="divider">
+        <p class="section-content" data-i18n="about.description">
+            We provide consulting and support services for business activities connecting Japan and international markets, primarily serving clients from China, Europe, and North America.
+        </p>
+    </section>
+
+    <!-- Services -->
+    <section class="section" style="background: var(--primary-light);">
+        <h2 class="section-title" data-i18n="services.title">Services</h2>
+        <hr class="divider">
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <h3 class="service-title" data-i18n="services.entry.title">Business Entry Support</h3>
+                <ul class="service-list">
+                    <li data-i18n="services.entry.item1">Market Research</li>
+                    <li data-i18n="services.entry.item2">Business Environment Analysis</li>
+                    <li data-i18n="services.entry.item3">Entry Strategy Guidance</li>
+                </ul>
+                <p class="service-description" data-i18n="services.entry.description">
+                    We support market entry into Japan through research and strategic guidance.
+                </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <h3 class="service-title" data-i18n="services.visit.title">Business Visit & Local Support</h3>
+                <ul class="service-list">
+                    <li data-i18n="services.visit.item1">Business Inspections</li>
+                    <li data-i18n="services.visit.item2">Itinerary Planning</li>
+                    <li data-i18n="services.visit.item3">Coordination Support</li>
+                </ul>
+                <p class="service-description" data-i18n="services.visit.description">
+                    We assist business visits to Japan with on-the-ground coordination and support.
+                </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <h3 class="service-title" data-i18n="services.individual.title">Individual Support</h3>
+                <ul class="service-list">
+                    <li data-i18n="services.individual.item1">Medical Services</li>
+                    <li data-i18n="services.individual.item2">Study Abroad</li>
+                    <li data-i18n="services.individual.item3">Life Support</li>
+                </ul>
+                <p class="service-description" data-i18n="services.individual.description">
+                    We support individuals in navigating life and opportunities in Japan.
+                </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <h3 class="service-title" data-i18n="services.insight.title">Market Insight</h3>
+                <ul class="service-list">
+                    <li data-i18n="services.insight.item1">Japanese Systems</li>
+                    <li data-i18n="services.insight.item2">Business Environment</li>
+                    <li data-i18n="services.insight.item3">Opportunity Analysis</li>
+                </ul>
+                <p class="service-description" data-i18n="services.insight.description">
+                    We provide insights into Japan's systems, market environment, and opportunities.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Profile -->
+    <section class="section">
+        <h2 class="section-title" data-i18n="profile.title">Company Profile</h2>
+        <hr class="divider">
+        <div class="profile-grid">
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.name.label">Corporate Name</div>
+                <div class="profile-value">NIO K.K.</div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.founded.label">Founded</div>
+                <div class="profile-value">August 11, 2020</div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.capital.label">Capital</div>
+                <div class="profile-value">5,000,000 yen</div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.ceo.label">President & CEO</div>
+                <div class="profile-value">Yang Qiuni</div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.business.label">Business Areas</div>
+                <div class="profile-value" data-i18n="profile.business.value">
+                    Business Management Consulting<br>
+                    (Market Research, Business Entry Support, Business Visit Coordination, Local Support Services, and Insights into the Japanese Market and Regulatory Environment)
+                </div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-label" data-i18n="profile.supported.label">Supported</div>
+                <div class="profile-value" data-i18n="profile.supported.value">
+                    Overseas Businesses Entering Japan<br>
+                    Business Visitors & Delegations<br>
+                    Individual Clients Seeking Opportunities in Japan<br>
+                    Companies Conducting Market Research in Japan
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="section approach-section">
+        <h2 class="section-title" data-i18n="approach.title">Our Approach</h2>
+        <hr class="divider">
+        <p class="section-content" data-i18n="approach.description">
+            We believe that effective consulting goes beyond providing information. It lies in helping clients make informed decisions and move forward in real situations.<br><br>
+            In a market like Japan, where systems and cultural contexts are unique, surface-level information is often not enough. We work closely with clients to understand their situation, clarify their path, and provide practical, actionable support.<br><br>
+            With a focus on clarity, reliability, and continuous communication, we aim to make each step of our clients' journey in Japan smoother and more manageable.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+        <h2 class="section-title" data-i18n="contact.title">Contact Us</h2>
+        <hr class="divider">
+        <div class="contact-info">
+            <p class="section-content" data-i18n="contact.description" style="margin-bottom: 20px;">
+                Please feel free to contact us via email or other channels. Initial consultations are free of charge.<br>
+                Service fees will be determined based on the scope and nature of each request.<br>
+                Where applicable, we can also assist in connecting clients with relevant support programs and resources.
+            </p>
+            <div class="contact-details">
+                <p><strong>NIO K.K.</strong></p>
+                <p>〒131-0045</p>
+                <p data-i18n="contact.address">1-15-2 Oshiage, Sumida-ku, Tokyo 203</p>
+                <p><strong data-i18n="contact.tel.label">Tel:</strong> 03-6555-4773</p>
+                <p><strong data-i18n="contact.email.label">Email:</strong> info@anio.co.jp</p>
+                <p><strong data-i18n="contact.hours.label">Business Hours:</strong> <span data-i18n="contact.hours.value">Weekdays 08:30 - 17:30</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 NIO K.K. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Translation data
+        const translations = {
+            en: {
+                'hero.title': 'BEYOND EXPECTATIONS',
+                'hero.subtitle': '超越所想',
+                'hero.description': 'We support international individuals and businesses in navigating and operating in Japan with clarity and confidence.',
+                'about.title': 'Who We Are',
+                'about.description': 'We provide consulting and support services for business activities connecting Japan and international markets, primarily serving clients from China, Europe, and North America.',
+                'services.title': 'Services',
+                'services.entry.title': 'Business Entry Support',
+                'services.entry.item1': 'Market Research',
+                'services.entry.item2': 'Business Environment Analysis',
+                'services.entry.item3': 'Entry Strategy Guidance',
+                'services.entry.description': 'We support market entry into Japan through research and strategic guidance.',
+                'services.visit.title': 'Business Visit & Local Support',
+                'services.visit.item1': 'Business Inspections',
+                'services.visit.item2': 'Itinerary Planning',
+                'services.visit.item3': 'Coordination Support',
+                'services.visit.description': 'We assist business visits to Japan with on-the-ground coordination and support.',
+                'services.individual.title': 'Individual Support',
+                'services.individual.item1': 'Medical Services',
+                'services.individual.item2': 'Study Abroad',
+                'services.individual.item3': 'Life Support',
+                'services.individual.description': 'We support individuals in navigating life and opportunities in Japan.',
+                'services.insight.title': 'Market Insight',
+                'services.insight.item1': 'Japanese Systems',
+                'services.insight.item2': 'Business Environment',
+                'services.insight.item3': 'Opportunity Analysis',
+                'services.insight.description': 'We provide insights into Japan\'s systems, market environment, and opportunities.',
+                'profile.title': 'Company Profile',
+                'profile.name.label': 'Corporate Name',
+                'profile.founded.label': 'Founded',
+                'profile.capital.label': 'Capital',
+                'profile.ceo.label': 'President & CEO',
+                'profile.business.label': 'Business Areas',
+                'profile.business.value': 'Business Management Consulting<br>(Market Research, Business Entry Support, Business Visit Coordination, Local Support Services, and Insights into the Japanese Market and Regulatory Environment)',
+                'profile.supported.label': 'Supported',
+                'profile.supported.value': 'Overseas Businesses Entering Japan<br>Business Visitors & Delegations<br>Individual Clients Seeking Opportunities in Japan<br>Companies Conducting Market Research in Japan',
+                'approach.title': 'Our Approach',
+                'approach.description': 'We believe that effective consulting goes beyond providing information. It lies in helping clients make informed decisions and move forward in real situations.<br><br>In a market like Japan, where systems and cultural contexts are unique, surface-level information is often not enough. We work closely with clients to understand their situation, clarify their path, and provide practical, actionable support.<br><br>With a focus on clarity, reliability, and continuous communication, we aim to make each step of our clients\' journey in Japan smoother and more manageable.',
+                'contact.title': 'Contact Us',
+                'contact.description': 'Please feel free to contact us via email or other channels. Initial consultations are free of charge.<br>Service fees will be determined based on the scope and nature of each request.<br>Where applicable, we can also assist in connecting clients with relevant support programs and resources.',
+                'contact.address': '1-15-2 Oshiage, Sumida-ku, Tokyo 203',
+                'contact.tel.label': 'Tel:',
+                'contact.email.label': 'Email:',
+                'contact.hours.label': 'Business Hours:',
+                'contact.hours.value': 'Weekdays 08:30 - 17:30'
+            },
+            ja: {
+                'hero.title': 'BEYOND EXPECTATIONS',
+                'hero.subtitle': '想像を超えて',
+                'hero.description': '海外の個人・企業の皆様に対し、日本市場へのスムーズな進出と活動を支援します。',
+                'about.title': '私たちについて',
+                'about.description': '当社は、日本と海外市場をつなぐビジネスに対し、専門的なコンサルティングおよびサポートを提供しています。主に中国および欧米地域のお客様を対象としています。',
+                'services.title': 'サービス',
+                'services.entry.title': '企業進出支援',
+                'services.entry.item1': '市場調査',
+                'services.entry.item2': '商業環境分析',
+                'services.entry.item3': '進出戦略提案',
+                'services.entry.description': '海外企業の日本市場参入に向けた調査・戦略立案を支援します。',
+                'services.visit.title': '訪日・現地サポート',
+                'services.visit.item1': '商務考察',
+                'services.visit.item2': '行程手配',
+                'services.visit.item3': '連携支援',
+                'services.visit.description': '訪日ビジネス活動における各種サポートを提供します。',
+                'services.individual.title': '個人向けサービス',
+                'services.individual.item1': '医療',
+                'services.individual.item2': '留学',
+                'services.individual.item3': '生活支援',
+                'services.individual.description': '海外個人の日本における生活・活動を支援します。',
+                'services.insight.title': '市場情報・コンサルティング',
+                'services.insight.item1': '日本制度',
+                'services.insight.item2': '商業環境',
+                'services.insight.item3': '機会分析',
+                'services.insight.description': '日本の制度・市場環境に関する情報提供とアドバイスを行います。',
+                'profile.title': '会社概要',
+                'profile.name.label': '会社名',
+                'profile.founded.label': '設立',
+                'profile.capital.label': '資本金',
+                'profile.ceo.label': '代表取締役',
+                'profile.business.label': '事業内容',
+                'profile.business.value': '経営コンサルティング<br>（市場調査、企業進出支援、訪日ビジネス調整、現地サポートサービス、日本市場・規制環境に関する情報提供）',
+                'profile.supported.label': 'サポート対象',
+                'profile.supported.value': '日本市場進出を目指す海外企業<br>訪日ビジネス視察団<br>日本での機会を求める個人のお客様<br>日本市場調査を行う企業',
+                'approach.title': '私たちの考え方',
+                'approach.description': '私たちは、価値あるコンサルティングとは単なる情報提供ではなく、お客様が具体的な状況の中で適切な判断を行い、実際に前へ進めるよう支援することであると考えています。<br><br>日本という独自の制度や文化を持つ環境においては、表面的な情報だけでは十分ではありません。私たちは実務に即した形で、お客様とともに課題を理解し、実行可能なサポートを提供します。<br><br>分かりやすさと信頼性、そして継続的なコミュニケーションを大切にしながら、お客様の円滑な活動を支援します。',
+                'contact.title': 'お問い合わせ',
+                'contact.description': 'メール等にてお気軽にお問い合わせください。初回のご相談は無料です。<br>サービス内容に応じて、費用は個別にご案内いたします。<br>条件に応じて、各種支援制度や関連機関のご紹介も可能です。',
+                'contact.address': '東京都墨田区押上1-15-2 203',
+                'contact.tel.label': '電話:',
+                'contact.email.label': 'メール:',
+                'contact.hours.label': '営業時間:',
+                'contact.hours.value': '平日 08:30 - 17:30'
+            },
+            zh: {
+                'hero.title': 'BEYOND EXPECTATIONS',
+                'hero.subtitle': '超越所想',
+                'hero.description': '专业咨询与在地支持，助力海外个人与企业顺利进入日本市场。',
+                'about.title': '关于我们',
+                'about.description': '本公司致力于为日本与海外市场之间的商业合作提供专业咨询与支持。我们主要面向来自中国及欧美地区的客户，提供与日本相关的多元咨询服务。',
+                'services.title': '服务项目',
+                'services.entry.title': '企业进入日本',
+                'services.entry.item1': '市场调研',
+                'services.entry.item2': '商业环境分析',
+                'services.entry.item3': '落地路径建议',
+                'services.entry.description': '为海外企业提供进入日本市场的前期调研与策略建议。',
+                'services.visit.title': '访日与在地支持',
+                'services.visit.item1': '商务考察',
+                'services.visit.item2': '行程安排',
+                'services.visit.item3': '对接支持',
+                'services.visit.description': '为访日商务活动提供实际支持与协调。',
+                'services.individual.title': '个人服务',
+                'services.individual.item1': '就医',
+                'services.individual.item2': '留学',
+                'services.individual.item3': '生活支持',
+                'services.individual.description': '为海外个人在日本的生活与发展提供支持。',
+                'services.insight.title': '信息与咨询',
+                'services.insight.item1': '日本制度',
+                'services.insight.item2': '商业环境',
+                'services.insight.item3': '机会分析',
+                'services.insight.description': '提供关于日本市场与制度的专业信息与建议。',
+                'profile.title': '公司简介',
+                'profile.name.label': '公司名称',
+                'profile.founded.label': '成立时间',
+                'profile.capital.label': '资本金',
+                'profile.ceo.label': '代表取締役',
+                'profile.business.label': '业务范围',
+                'profile.business.value': '商业管理咨询<br>（市场调研、企业进入支持、访日商务协调、在地支持服务、日本市场与监管环境信息）',
+                'profile.supported.label': '服务对象',
+                'profile.supported.value': '进入日本的海外企业<br>访日商务考察团<br>寻求日本机会的个人客户<br>在日本进行市场调研的企业',
+                'approach.title': '我们的理念',
+                'approach.description': '我们相信，真正有价值的咨询，不仅在于提供信息，更在于帮助客户在具体情境中做出判断并推动实际进展。<br><br>在日本这一具有独特制度与文化背景的市场中，仅依赖表面的信息往往难以有效推进。我们以贴近实际的方式，与客户一同理解问题、梳理路径，并提供可执行的支持。<br><br>我们重视清晰、可靠与持续沟通，致力于让客户在日本的每一步都更加顺畅。',
+                'contact.title': '联系我们',
+                'contact.description': '欢迎通过邮件等方式与我们联系，初步咨询免费。<br>根据服务内容不同，费用将另行说明。<br>在符合条件的情况下，亦可协助对接相关支持渠道。',
+                'contact.address': '东京都墨田区押上1-15-2 203',
+                'contact.tel.label': '电话:',
+                'contact.email.label': '邮箱:',
+                'contact.hours.label': '营业时间:',
+                'contact.hours.value': '工作日 08:30 - 17:30'
+            }
+        };
+
+        // Language switcher
+        const langButtons = document.querySelectorAll('.lang-btn');
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            langButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'zh' ? 'zh' : lang === 'ja' ? 'ja' : 'en';
+        }
+
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setLanguage(button.dataset.lang);
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
